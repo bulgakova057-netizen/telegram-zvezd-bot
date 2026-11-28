@@ -1,0 +1,42 @@
+modules = ["nodejs-24", "python-base-3.13", "postgresql-16"]
+
+[deployment]
+router = "application"
+deploymentTarget = "autoscale"
+
+[deployment.postBuild]
+args = ["pnpm", "store", "prune"]
+env = { "CI" = "true" }
+
+[workflows]
+runButton = "Project"
+
+[agent]
+stack = "PNPM_WORKSPACE"
+expertMode = true
+
+[postMerge]
+path = "scripts/post-merge.sh"
+timeoutMs = 20000
+
+[nix]
+channel = "stable-25_05"
+packages = ["freetype", "lcms2", "libimagequant", "libjpeg", "libtiff", "libwebp", "libxcrypt", "openjpeg", "postgresql", "tcl", "tk", "zlib"]
+
+[userenv]
+
+[userenv.shared]
+ROBOKASSA_ENABLED = "1"
+ROBOKASSA_IS_TEST = "1"
+BOT_POLLING_ENABLED = "0"
+TELEGRAM_WEBHOOK_ENABLED = "1"
+STARS_DELIVERY_MODE = "live"
+FRAGMENT_WALLET_ADDRESS = "UQDLnEwrErtPcmWJAEWjQz9NhvwauX3IJzqsGFM4VKxi-N52"
+PAYMENTS_ENABLED = "1"
+PAYMENTS_MODE = "live"
+STARS_DELIVERY_LIVE_CONFIRM = "I_ACCEPT_AUTOMATIC_TON_SPENDING"
+STARS_DELIVERY_MAX_DAILY_NANOTON = "10000000000"
+STARS_DELIVERY_MAX_DAILY_ORDERS = "10"
+STARS_DELIVERY_MAX_ORDER_NANOTON = "2500000000"
+CRYSTALPAY_ENABLED = "1"
+CRYSTALPAY_METHOD = "SBP"
